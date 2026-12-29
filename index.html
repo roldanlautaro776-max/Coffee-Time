@@ -42,7 +42,7 @@ h1 span{display:block;overflow:hidden;padding-top:.08em}h1 i{font-style:normal;d
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .card{background:var(--card);border-radius:16px;padding:10px 10px 18px;box-shadow:0 10px 28px #2a1a0d1c;transition:transform .3s;animation:in .5s both}.card:hover{transform:translateY(-6px)}
 @keyframes in{from{opacity:0;transform:translateY(20px)}}
-.card:not(:has(.ph)){border-radius:16px}.price div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 6px;padding:3px 0;border-bottom:1px solid #a96b3233}.price em{font-style:normal;font-weight:400}.price b{display:block;margin-top:4px}.card h3{font-size:1.05rem}.card .ph{aspect-ratio:4/3;border-radius:10px;display:grid;place-items:center;color:var(--muted);text-align:center}
+.card:not(:has(.ph)){border-radius:16px}.price div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 6px;padding:3px 0;border-bottom:1px solid #a96b3233}.price em{font-style:normal;font-weight:400}.price b{display:block;margin-top:4px}.card .ph img{touch-action:manipulation;cursor:zoom-in}#zoom{outline:none;border:0;padding:0;margin:auto;background:none;max-width:100vw;max-height:100vh}#zoom img{display:block;height:auto;border:3px solid var(--ambar);border-radius:14px}#zoom[open]{animation:zm .35s ease-out}#zoom::backdrop{background:#000e}@keyframes zm{from{opacity:0;transform:scale(.7)}}.card h3{font-size:1.05rem}.card .ph{aspect-ratio:4/3;border-radius:10px;display:grid;place-items:center;color:var(--muted);text-align:center}
 .card h3,.card p{margin:14px 10px 0}.card p{color:var(--muted)}.price{font-weight:600;color:var(--cafe);display:block;margin:12px 10px 0}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}.gal figure{display:flex;flex-direction:column;gap:8px}.gal .ph{height:460px}figcaption{color:var(--muted)}
 dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #a96b3255;padding:14px 0}dt{font-weight:600}dd{text-align:right}
@@ -158,4 +158,6 @@ const ul=$("nav ul"),mb=$("#mb"),menu=o=>{ul.classList.toggle("open",o);mb.setAt
 mb.onclick=()=>menu(!ul.classList.contains("open"));ul.onclick=()=>menu(false);
 addEventListener("scroll",()=>$("nav").classList.toggle("s",scrollY>30),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("v");io.unobserve(e.target)}}),{threshold:.12});$$(".r").forEach(e=>io.observe(e));
+const zoom=document.createElement("dialog");zoom.id="zoom";zoom.innerHTML="<img alt=''>";document.body.append(zoom);zoom.onclick=()=>zoom.close();
+let antes,hora=0;$("#grid").addEventListener("click",e=>{const i=e.target.closest(".ph img");if(!i)return;const t=Date.now();if(i===antes&&t-hora<450){const g=zoom.firstChild;g.src=i.src;g.alt=i.alt;g.style.width=`min(92vw, ${85*i.naturalWidth/i.naturalHeight}vh)`;zoom.showModal()}antes=i;hora=t});
 </script></body></html>
